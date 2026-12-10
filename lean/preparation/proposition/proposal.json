@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m$ expressible as a sum of two nonnegative integer squares, let\n\n$$c(m)=\\min\\{x\\in\\mathbb N \\mid \\exists y\\in\\mathbb N,\\ x^2+y^2=m\\}.$$",
+      "id": "least-coordinate",
+      "lean_fragment": "let IsLeastCoord (m x : ℕ) : Prop :=\n    (∃ y : ℕ, x ^ 2 + y ^ 2 = m) ∧\n      ∀ x' : ℕ, x' < x → ∀ y' : ℕ, x' ^ 2 + y' ^ 2 ≠ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We take $\\mathbb N=\\{0,1,2,\\ldots\\}$.",
+      "id": "natural-domain",
+      "lean_fragment": "let IsLeastCoord (m x : ℕ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A representable integer $m$ has $c(m)=0$ exactly when it is a perfect square.",
+      "id": "zero-criterion",
+      "lean_fragment": "    (∃ y : ℕ, x ^ 2 + y ^ 2 = m) ∧\n      ∀ x' : ℕ, x' < x → ∀ y' : ℕ, x' ^ 2 + y' ^ 2 ≠ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $L<R$ are representable, $c(L)=c(R)=0$",
+      "id": "ordered-zero-endpoints",
+      "lean_fragment": "    ∀ L R : ℕ,\n      IsLeastCoord L 0 →\n      IsLeastCoord R 0 →\n      L < R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $c(t)\\ne 0$ for every representable $t$ with $L<t<R$",
+      "id": "consecutive-zeros",
+      "lean_fragment": "      (∀ m : ℕ, L < m → m < R → ¬ IsLeastCoord m 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then the values $c(m)$ for representable $m$ with $L<m<R$ are pairwise distinct.",
+      "id": "interior-distinctness",
+      "lean_fragment": "      ∀ m₁ m₂ k : ℕ,\n        L < m₁ →\n        m₁ < R →\n        L < m₂ →\n        m₂ < R →\n        m₁ ≠ m₂ →\n        IsLeastCoord m₁ k →\n        IsLeastCoord m₂ k →\n        False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the conjecture is false.",
+      "id": "refutation-direction",
+      "lean_fragment": "  ¬ (\n    ∀ L R : ℕ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-484674e74fd20c73c6399d0e3d6f5199c396a628",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for the falsity of the complete conjecture. The registered counterexample uses the consecutive squares 625 and 676 and the distinct interior values 628 and 673, whose least first coordinates are both twelve.",
+      "credit": "Ralf Stephan proposed the distinctness conjecture in OEIS A229140 in 2013. The Trureturing Blueprint, Theorem 1.3, records the later formal refutation with its corresponding Lean declaration.",
+      "motivation": "The OEIS entry assigns the smallest first coordinate to each number representable as the sum of two nonnegative squares. Stephan asked whether the recorded coordinates are pairwise distinct between consecutive zero terms.",
+      "statement": "For each integer $m$ expressible as a sum of two nonnegative integer squares, let\n\n$$c(m)=\\min\\{x\\in\\mathbb N \\mid \\exists y\\in\\mathbb N,\\ x^2+y^2=m\\}.$$\n\nRalf Stephan conjectured that if $L<R$ are representable, $c(L)=c(R)=0$, and $c(t)\\ne 0$ for every representable $t$ with $L<t<R$, then the values $c(m)$ for representable $m$ with $L<m<R$ are pairwise distinct. Prove that the conjecture is false.",
+      "title": "Refuting Stephan’s distinctness conjecture for OEIS A229140"
+    },
+    "zh": {
+      "contribution": "冻结命题要求否证完整猜想。既有反例以相邻完全平方数 625 和 676 为两端，区间内两个不同的可表示整数 628 和 673 的最小第一坐标均为十二。",
+      "credit": "原猜想由拉尔夫·斯特凡在 2013 年发表于 OEIS A229140。Trureturing 的 Blueprint 定理 1.3 记录了后续形式化反证及对应的 Lean 声明。",
+      "motivation": "OEIS A229140 为每个可表示为两个非负整数平方之和的整数记录最小第一坐标。拉尔夫·斯特凡猜想相邻两个零项之间的这些坐标两两不同。",
+      "statement": "对于每个可表示为两个非负整数平方之和的整数 $m$，定义\n\n$$c(m)=\\min\\{x\\in\\mathbb N \\mid \\exists y\\in\\mathbb N,\\ x^2+y^2=m\\}.$$\n\n拉尔夫·斯特凡猜想，若 $L<R$ 均可表示为两个平方之和，且 $c(L)=c(R)=0$，并且每个满足 $L<t<R$ 的可表示整数 $t$ 都有 $c(t)\\ne 0$，则对满足 $L<m<R$ 的可表示整数 $m$，其 $c(m)$ 两两不同。证明该猜想不成立。",
+      "title": "反驳斯特凡关于 OEIS A229140 的互异性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221804-47DB-StephanLeastCoordinateDistinctnessRefutation",
+  "review_scope": {
+    "boundary_cases": "The open interval excludes both endpoints. The zero-coordinate case corresponds to any perfect square, including zero. Nonrepresentable numbers admit no least-coordinate witness and satisfy the no-interior-zero condition automatically.",
+    "correspondence": {
+      "conclusion": "The inner universal claim excludes such a pair of equal minima. The outer negation is the frozen refutation requested by the README, matching the later formal disproof of the original conjecture.",
+      "correspondence": "The increasing A001481 enumeration identifies sequence positions with distinct represented natural values. Thus natural-value intervals between consecutive squares correspond to index intervals between consecutive zeros, and the local relation gives precisely the sequence values.",
+      "definitions": "The Seqname specifies the smallest first coordinate of a representation of the corresponding A001481 integer by two squares. The local least-coordinate predicate expresses existence of a representation and exclusion of all smaller natural first coordinates.",
+      "hypotheses": "The endpoints are ordered represented values with least coordinate zero and no interior zero. Two compared inputs lie strictly inside that interval, are unequal, and each satisfies the least-coordinate predicate at the same coordinate.",
+      "reviewer": "site-review-WZ1EzT9puina2wRB1hZWjf5SEtlRm1cOE7xqvv0nvOE",
+      "scope": "The target resolves the sole original Comments conjecture. The entry’s Formula identities and cross-references are separate established relations or background, and the counterexample calculations are proof obligations within this same question.",
+      "source_statement": "The original OEIS A229140 Comments contains the conjecture that the values between two zeros are always distinct from each other. The frozen README asks to refute that complete conjecture."
+    },
+    "dependencies": "The frozen target defines the least-coordinate relation locally using natural arithmetic and order. The increasing enumeration is a mathematical correspondence to the source, and the fixed prior-solution declaration gives the entire negation.",
+    "domains": "All represented numbers and coordinates are natural numbers including zero, matching the nonnegative integer squares of the bilingual statement and the OEIS nonnegative sequence.",
+    "nonvacuity": "The recorded fixed theorem supplies zero endpoints 625 and 676 with no intervening square and two unequal represented interior values sharing least coordinate twelve. This witnesses all antecedents of the negated universal claim.",
+    "preparer": "site-publication-484674e74fd20c73c6399d0e3d6f5199c396a628",
+    "reviewer": "site-review-WZ1EzT9puina2wRB1hZWjf5SEtlRm1cOE7xqvv0nvOE",
+    "source_sha256": "ad2a1db03b3e7a77f4e5e1a44dcabf719073d755dd3b7a25e169fe9991e1ab94",
+    "target_digest": "60bda3298337ac139a40b64e00c578938eae1a1c31b3f90cd9aa12713f71cec1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "OEIS A229140, Comments, sole conjecture on the values between two zeros.",
+    "path": "README.md",
+    "prior_credit": "Ralf Stephan proposed the conjecture in OEIS A229140 in 2013. The Trureturing proof gives a counterexample between the consecutive square endpoints 625 and 676.",
+    "revision": "484674e74fd20c73c6399d0e3d6f5199c396a628",
+    "sha256": "ad2a1db03b3e7a77f4e5e1a44dcabf719073d755dd3b7a25e169fe9991e1ab94"
+  },
+  "source_digest": "ad2a1db03b3e7a77f4e5e1a44dcabf719073d755dd3b7a25e169fe9991e1ab94",
+  "sources": {
+    "README.md": {
+      "sha256": "ad2a1db03b3e7a77f4e5e1a44dcabf719073d755dd3b7a25e169fe9991e1ab94"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Tactic.IntervalCases\n\ndef wishpool_target_prop : Prop :=\n  let IsLeastCoord (m x : ℕ) : Prop :=\n    (∃ y : ℕ, x ^ 2 + y ^ 2 = m) ∧\n      ∀ x' : ℕ, x' < x → ∀ y' : ℕ, x' ^ 2 + y' ^ 2 ≠ m\n  ¬ (\n    ∀ L R : ℕ,\n      IsLeastCoord L 0 →\n      IsLeastCoord R 0 →\n      L < R →\n      (∀ m : ℕ, L < m → m < R → ¬ IsLeastCoord m 0) →\n      ∀ m₁ m₂ k : ℕ,\n        L < m₁ →\n        m₁ < R →\n        L < m₂ →\n        m₂ < R →\n        m₁ ≠ m₂ →\n        IsLeastCoord m₁ k →\n        IsLeastCoord m₂ k →\n        False\n  )\n",
+    "state": "preparing",
+    "target_digest": "60bda3298337ac139a40b64e00c578938eae1a1c31b3f90cd9aa12713f71cec1"
+  },
+  "target_id": "proposition"
+}

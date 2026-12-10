@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is permitted for either coordinate. If the proposed first coordinate is zero, the exclusion of smaller natural coordinates is vacuous.",
+      "clause": "least-coordinate",
+      "conclusion": "For every representable m the well ordering of the natural numbers gives a unique minimum, and the Lean relation identifies that minimum.",
+      "definitions": "The conjunction gives a representation attaining the first coordinate and excludes all smaller first coordinates. This characterizes exactly the minimum in the displayed set.",
+      "dependencies": "Only natural-number addition, squaring, strict order, equality and logical connectives are used in the predicate.",
+      "hypotheses": "The existence of a square-sum representation is included in the predicate, so the relation only holds on representable inputs.",
+      "nonvacuity": "The defining set is nonempty for each representable m by its assumed representation. For example zero is represented by two zero coordinates.",
+      "quantifiers": "For each representable natural number the predicate quantifies existentially over the second coordinate and universally over every smaller natural first coordinate and every second coordinate.",
+      "scope_and_credit": "The minimum comes from the Seqname of Ralf Stephan’s OEIS A229140 and the two-square enumeration A001481. Blueprint Definition 1.1 gives the identical relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes zero, all perfect squares, and nonrepresentable natural values for which the relation has no witness.",
+      "clause": "natural-domain",
+      "conclusion": "The minimum and every comparison in the claim consequently use the same nonnegative integer domain.",
+      "definitions": "The natural numbers in the README include zero, which is exactly the interpretation of Lean Nat used in the definition.",
+      "dependencies": "Lean Nat arithmetic directly supplies the addition, multiplication and order implicit in this domain convention.",
+      "hypotheses": "Being a sum of nonnegative integer squares ensures the represented integer is a natural number and therefore belongs to the Lean domain.",
+      "nonvacuity": "Zero, one and two are representable, so the domain restriction retains the initial values of the OEIS sequence.",
+      "quantifiers": "All endpoints, interior inputs and candidate coordinates are naturals, and the existential and universal coordinate witnesses also range over naturals.",
+      "scope_and_credit": "This domain is fixed by the nonnegative sequence A229140, its initial zero values and the frozen definitions and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value zero is itself a perfect square and satisfies the predicate at zero. No extra positivity assumption is needed.",
+      "clause": "zero-criterion",
+      "conclusion": "The predicate at coordinate zero is thus equivalent to squarehood and gives precisely the zero terms of A229140.",
+      "definitions": "At first coordinate zero the representation condition reduces to m being a square and the lower-coordinate exclusion has no possible witness.",
+      "dependencies": "This equivalence follows from the definition and nonnegativity of Nat, with no external sequence-enumeration theorem required.",
+      "hypotheses": "Every perfect square is representable with zero as its first coordinate, while any zero-coordinate representation makes the represented value a perfect square.",
+      "nonvacuity": "The recorded proof uses the two consecutive positive squares 625 and 676, both satisfying the zero-coordinate predicate.",
+      "quantifiers": "For every representable natural m the zero-coordinate equality is equivalent to the existence of a natural square root of m.",
+      "scope_and_credit": "OEIS A229140 Formula states that the sequence vanishes when its A001481 input is square. The reverse implication follows from the stated minimum definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal or reversed endpoints fail the strict order hypothesis. The endpoint zero itself remains allowed if the other conditions hold.",
+      "clause": "ordered-zero-endpoints",
+      "conclusion": "These hypotheses set the two endpoint values for the distinctness property inside their open interval.",
+      "definitions": "Each endpoint predicate specifies an attained least coordinate of zero and entails representability by two natural squares.",
+      "dependencies": "The endpoint predicates use only the locally defined least-coordinate relation and natural-number order.",
+      "hypotheses": "Both endpoints are required to be representable zero values, and the first endpoint is strictly smaller than the second.",
+      "nonvacuity": "The antecedent can hold, as the known proof uses 625 and 676 as two ordered zero endpoints with no intermediate zero.",
+      "quantifiers": "The universally quantified endpoints range independently over all natural numbers, with strict increasing order imposed by a hypothesis.",
+      "scope_and_credit": "The source Comments refer to two zero terms of A229140, and the increasing enumeration of A001481 identifies them with ordered represented integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are excluded from this condition. An interval with no representable interior value satisfies the condition vacuously.",
+      "clause": "consecutive-zeros",
+      "conclusion": "The condition asserts that the two zero terms are consecutive in the ordered sequence of representable values.",
+      "definitions": "For a representable value, excluding the zero-coordinate predicate means that its least first coordinate is nonzero.",
+      "dependencies": "The reasoning uses squarehood as the zero-coordinate criterion and the order-preserving enumeration of distinct representable integers.",
+      "hypotheses": "The strict lower and upper inequalities restrict the interval. A nonrepresentable input automatically satisfies the exclusion because it admits no representation.",
+      "nonvacuity": "The known proof establishes the absence of a square strictly between 625 and 676, so the consecutiveness requirement is achievable.",
+      "quantifiers": "The condition universally quantifies over every natural input strictly between the two endpoints and excludes any zero-coordinate representation there.",
+      "scope_and_credit": "The frozen interpretation is the consecutive-zero reading of the OEIS Comments, as explicitly recorded by Blueprint Definition 1.2. The refutation also refutes an all-zero-pairs reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict interior inequalities exclude the zero endpoints, and the unequal-input hypothesis excludes comparing a sequence position with itself.",
+      "clause": "interior-distinctness",
+      "conclusion": "The implication to false expresses pairwise distinctness of the values in the open interval by excluding every repeated least coordinate.",
+      "definitions": "The shared coordinate k is the relational expression of equality between their minima because each representable input has a unique least first coordinate.",
+      "dependencies": "The implication uses the local least-coordinate relation and order on natural numbers. The strictly increasing sequence enumeration identifies distinct inputs with distinct positions.",
+      "hypotheses": "Both inputs lie strictly inside the endpoint interval and are unequal. Their representability is guaranteed by the two least-coordinate predicates.",
+      "nonvacuity": "The registered counterexample gives two distinct intermediate values 628 and 673 with the same least coordinate 12, so the inner hypotheses can hold together.",
+      "quantifiers": "For every pair of distinct natural interior inputs and every natural candidate coordinate, the claim excludes their having that same least coordinate.",
+      "scope_and_credit": "This is the sole Comments conjecture of A229140, translated from sequence indices to represented integer values without changing its range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair outside the strict interval or a pair in different zero blocks would fail the antecedents and would not settle the conjecture.",
+      "clause": "refutation-direction",
+      "conclusion": "The frozen README explicitly requests a refutation, so a proof of the negated claim is a proof of the frozen proposition.",
+      "definitions": "The frozen proposition takes the negation of the complete least-coordinate distinctness claim and uses the same local predicate throughout.",
+      "dependencies": "The fixed Trureturing result proves the negation of its claim. The target duplicates the same predicate and full claim after unfolding the local definition.",
+      "hypotheses": "A refutation supplies ordered consecutive zero endpoints and distinct representable interior values having a common least coordinate, meeting all antecedents.",
+      "nonvacuity": "Blueprint Theorem 1.3 records a counterexample with endpoints 625 and 676, distinct interior values 628 and 673, and common least coordinate 12.",
+      "quantifiers": "The negation governs the entire universal claim including every endpoint, every interior no-zero condition and every candidate pair of equal minima.",
+      "scope_and_credit": "Ralf Stephan is the original proposer of the universal conjecture. The later Trureturing result supplies its refutation as prior-solution evidence for the full original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92a823063defc285ca6eddce5b1a8bdd11dd164681ef9061822cd159f8ce607f",
+  "repository": "lean4human/L4H-20261210-221804-47DB-StephanLeastCoordinateDistinctnessRefutation",
+  "reviewer_operation": "site-review-WZ1EzT9puina2wRB1hZWjf5SEtlRm1cOE7xqvv0nvOE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry contains a single conjecture in Comments, with Seqname specifying the minimum first coordinate and A001481 providing the increasing enumeration. Author lists Ralf Stephan and the 2013 entry date. The clause anchors cover the complete frozen mathematical statement and its assumptions, including the natural domain, minimum relation, zero criterion, ordered endpoints, consecutive zeros, universal pairwise distinctness and requested refutation. The literal conjecture is universal and the frozen target explicitly negates it, using the same domain and hypotheses. The Blueprint Definitions 1.1 and 1.2 and Theorem 1.3 match these clauses. The Formula identities and cross-references introduce no additional independent question in the entry. The source reference credits Stephan and the later proof reference identifies the Trureturing result as a prior solution.",
+  "source_digest": "ad2a1db03b3e7a77f4e5e1a44dcabf719073d755dd3b7a25e169fe9991e1ab94",
+  "target_id": "proposition"
+}
